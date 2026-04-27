@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BlueRidge Precision Works | Employee Wellness Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --b950: #060f1c;
+  --b900: #0a1a2e;
+  --b800: #0d2444;
+  --b700: #0f3460;
+  --b600: #1a5ca8;
+  --b500: #2176d2;
+  --b400: #4a9fe0;
+  --b300: #82c0f0;
+  --b200: #c2def8;
+  --b150: #d8ecfc;
+  --b100: #e8f3fd;
+  --b050: #f4f9ff;
+  --white: #ffffff;
+  --text: #0d1b2a;
+  --muted: #4a6580;
+  --border: #c8dff5;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Lato', sans-serif; background: var(--b900); color: var(--text); overflow-x: hidden; }
+
+/* ── TOP HEADER BAR ── */
+.site-header {
+  background: var(--b950);
+  padding: 0 2.5rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  position: sticky;
+  top: 0;
+  z-index: 300;
+}
+.site-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  color: var(--white);
+  text-decoration: none;
+}
+.site-logo span { color: var(--b400); }
+.header-tag {
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--b400);
+}
+
+/* ── TAB BAR ── */
+.tab-bar {
+  background: var(--b800);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 2px solid var(--b700);
+  position: sticky;
+  top: 56px;
+  z-index: 200;
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex-shrink: 0;
+  padding: 0 1.6rem;
+  height: 52px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: rgba(255,255,255,.55);
+  font-family: 'Lato', sans-serif;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+  margin-bottom: -2px;
+}
+.tab-btn:hover { color: var(--b300); background: rgba(255,255,255,.04); }
+.tab-btn.active {
+  color: var(--white);
+  border-bottom-color: var(--b400);
+  background: rgba(74,159,224,.1);
+}
+
+/* ── TAB PANELS ── */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 88vh;
+  background:
+    linear-gradient(135deg, rgba(10,26,46,.95) 40%, rgba(15,52,96,.82)),
+    url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=1600&q=80') center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 5rem 7rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, var(--b900));
+}
+.hero-eyebrow {
+  font-size: .7rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--b300); margin-bottom: 1rem;
+  opacity: 0; animation: riseIn .7s ease .2s forwards;
+}
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+  font-size: clamp(3.5rem, 8vw, 7rem); line-height: .93; color: var(--white); max-width: 780px;
+  opacity: 0; animation: riseIn .7s ease .4s forwards;
+}
+.hero h1 em { font-style: normal; color: var(--b300); }
+.hero-sub {
+  margin-top: 1.5rem; color: rgba(255,255,255,.75); font-size: 1.05rem;
+  line-height: 1.75; max-width: 520px;
+  opacity: 0; animation: riseIn .7s ease .6s forwards;
+}
+.hero-btns { margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: riseIn .7s ease .8s forwards; }
+.btn { display: inline-block; padding: .82rem 2rem; border-radius: 4px; font-family: 'Lato', sans-serif; font-weight: 700; font-size: .85rem; letter-spacing: .6px; text-transform: uppercase; text-decoration: none; transition: all .2s; cursor: pointer; border: none; }
+.btn-solid { background: var(--b500); color: var(--white); }
+.btn-solid:hover { background: var(--b400); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(33,118,210,.45); }
+.btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,.35); }
+.btn-outline:hover { border-color: var(--b300); color: var(--b300); }
+@keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* ── STATS BAND ── */
+.stats {
+  background: var(--b800);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(255,255,255,.05);
+}
+.stat { padding: 2rem; text-align: center; border-right: 1px solid rgba(255,255,255,.06); }
+.stat:last-child { border-right: none; }
+.stat-n { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 3rem; color: var(--b300); line-height: 1; }
+.stat-l { font-size: .7rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.45); margin-top: .35rem; }
+
+/* ── SECTION BASE ── */
+.section { padding: 5rem 7rem; }
+.section-dark { background: var(--b900); }
+.section-mid { background: var(--b800); }
+.section-light { background: var(--b700); }
+.section-pale { background: var(--b050); }
+.section-white { background: var(--white); }
+
+.eyebrow { font-size: .68rem; font-weight: 700; letter-spacing: 3.5px; text-transform: uppercase; color: var(--b400); margin-bottom: .7rem; }
+.eyebrow-lt { color: var(--b300); }
+.section-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(2rem, 4vw, 3rem); color: var(--b900); line-height: 1.05; max-width: 640px; }
+.section-title em { font-style: italic; color: var(--b600); }
+.section-title-lt { color: var(--white); }
+.section-title-lt em { color: var(--b300); }
+.section-body { color: var(--muted); line-height: 1.8; max-width: 660px; margin-top: 1.1rem; font-size: 1rem; }
+.section-body-lt { color: rgba(255,255,255,.6); }
+
+/* ── ABOUT (PILLARS) ── */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 0; }
+.about-img-wrap { position: relative; }
+.about-img-wrap img { width: 100%; border-radius: 10px; display: block; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.about-badge { position: absolute; bottom: -24px; right: -24px; background: var(--b600); color: var(--white); padding: 1.4rem 1.8rem; border-radius: 8px; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.4rem; line-height: 1.2; box-shadow: 0 10px 36px rgba(10,92,168,.5); border-top: 4px solid var(--b300); }
+.about-badge small { display: block; font-family: 'Lato', sans-serif; font-size: .65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--b300); margin-bottom: .3rem; }
+.pillars { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
+.pillar { background: var(--b700); border-radius: 8px; padding: 1.1rem 1.3rem; border-left: 4px solid var(--b400); }
+.pillar-title { font-weight: 700; font-size: .88rem; color: var(--white); margin-bottom: .25rem; }
+.pillar-body { font-size: .8rem; color: rgba(255,255,255,.6); line-height: 1.5; }
+
+/* ── CALENDAR ── */
+.cal-grid { margin-top: 3rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 1.1rem; }
+.cal-card { background: var(--b700); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.07); transition: transform .2s, box-shadow .2s; }
+.cal-card:hover { transform: translateY(-5px); box-shadow: 0 14px 40px rgba(0,0,0,.4); }
+.cal-head { background: var(--b600); padding: .85rem 1.3rem; display: flex; align-items: center; justify-content: space-between; }
+.cal-month { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.35rem; color: var(--white); letter-spacing: 1px; }
+.cal-ico { font-size: 1.3rem; }
+.cal-body { padding: 1.1rem 1.3rem; }
+.cal-prog { font-weight: 700; font-size: .88rem; color: var(--b200); margin-bottom: .35rem; }
+.cal-desc { font-size: .8rem; color: rgba(255,255,255,.5); line-height: 1.55; }
+
+/* ── PROGRAMS ── */
+.prog-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 1.1rem; }
+.prog-item { background: var(--b700); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 1.8rem 2.2rem; display: grid; grid-template-columns: 170px 1fr; gap: 2rem; align-items: start; transition: background .2s; }
+.prog-item:hover { background: var(--b600); }
+.prog-date { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: .8px; color: var(--b300); line-height: 1.4; }
+.prog-name { font-weight: 700; font-size: .95rem; color: var(--white); margin-bottom: .4rem; }
+.prog-desc { font-size: .84rem; color: rgba(255,255,255,.55); line-height: 1.7; }
+
+/* ── COMMUNICATIONS ── */
+.sub-heading { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.55rem; color: var(--white); margin-bottom: .45rem; }
+.sub-body { color: rgba(255,255,255,.5); font-size: .88rem; margin-bottom: 0; }
+.comm-timeline { margin-top: 1.5rem; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; overflow: hidden; }
+.comm-head-row { display: grid; grid-template-columns: 230px 1fr; background: var(--b600); }
+.comm-head { padding: .85rem 1.5rem; font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,.8); }
+.comm-row { display: grid; grid-template-columns: 230px 1fr; border-bottom: 1px solid rgba(255,255,255,.07); }
+.comm-row:last-child { border-bottom: none; }
+.comm-row:nth-child(odd) { background: rgba(255,255,255,.03); }
+.comm-cell { padding: 1rem 1.5rem; font-size: .88rem; color: rgba(255,255,255,.7); }
+.comm-cell.lbl { font-weight: 700; color: var(--b300); background: rgba(255,255,255,.05); border-right: 1px solid rgba(255,255,255,.07); }
+
+.texts-grid { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 1.1rem; }
+.text-card { background: var(--b700); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; overflow: hidden; }
+.text-card-head { background: var(--b600); padding: .8rem 1.2rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: .95rem; letter-spacing: .8px; color: var(--white); }
+.text-card-body { padding: 1rem 1.2rem; font-size: .83rem; color: rgba(255,255,255,.75); line-height: 1.7; }
+.text-card-body strong { color: var(--b200); display: block; font-size: .85rem; margin-bottom: .3rem; }
+.det { color: rgba(255,255,255,.45); font-size: .78rem; margin-top: .45rem; padding-top: .45rem; border-top: 1px solid rgba(255,255,255,.09); }
+
+.emails-list { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.email-card { background: var(--b700); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 1.6rem 2rem; transition: background .2s; }
+.email-card:hover { background: var(--b600); }
+.email-subject { font-size: .68rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--b300); margin-bottom: .4rem; }
+.email-title { font-weight: 700; font-size: .98rem; color: var(--white); margin-bottom: .45rem; }
+.email-preview { font-size: .84rem; color: rgba(255,255,255,.55); line-height: 1.7; }
+
+/* ── SURVEY ── */
+.survey-tabs-inner { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 2.5rem; }
+.inner-tab { background: var(--b700); border: 1px solid rgba(255,255,255,.1); color: rgba(255,255,255,.6); padding: .55rem 1.2rem; border-radius: 4px; font-size: .77rem; font-weight: 700; letter-spacing: .5px; cursor: pointer; transition: all .2s; }
+.inner-tab:hover, .inner-tab.active { background: var(--b500); color: var(--white); border-color: var(--b400); }
+.survey-panel { display: none; margin-top: 2rem; }
+.survey-panel.active { display: block; }
+.rating-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+.rating-table th { background: var(--b700); color: rgba(255,255,255,.75); font-size: .7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: .9rem .6rem; text-align: center; border-bottom: 2px solid var(--b600); }
+.rating-table th:first-child { text-align: left; padding-left: 1.2rem; }
+.rating-table td { padding: .9rem .6rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,.06); color: rgba(255,255,255,.7); font-size: .84rem; }
+.rating-table td:first-child { text-align: left; padding-left: 1.2rem; color: rgba(255,255,255,.85); }
+.rating-table tr:last-child td { border-bottom: none; }
+.rating-table tr:nth-child(even) { background: rgba(255,255,255,.02); }
+.radio-circle { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,.25); display: inline-block; cursor: pointer; vertical-align: middle; transition: all .15s; }
+.radio-circle:hover { border-color: var(--b300); background: rgba(74,159,224,.2); }
+.check-q { margin: 1.3rem 0; }
+.check-q label { display: block; font-size: .88rem; font-weight: 700; color: rgba(255,255,255,.85); margin-bottom: .6rem; }
+.check-opts { display: flex; flex-wrap: wrap; gap: .5rem; }
+.check-opt { background: var(--b700); border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.65); padding: .45rem 1rem; border-radius: 4px; font-size: .78rem; cursor: pointer; transition: all .15s; }
+.check-opt:hover, .check-opt.sel { background: var(--b500); color: var(--white); border-color: var(--b400); }
+.open-q { margin: 1.4rem 0; }
+.open-q label { display: block; font-size: .85rem; font-weight: 700; color: rgba(255,255,255,.85); margin-bottom: .6rem; }
+.open-q textarea, .open-q input { width: 100%; background: var(--b700); border: 1px solid rgba(255,255,255,.12); border-radius: 6px; padding: .75rem 1rem; color: rgba(255,255,255,.9); font-family: 'Lato', sans-serif; font-size: .88rem; resize: vertical; transition: border-color .2s; }
+.open-q textarea:focus, .open-q input:focus { outline: none; border-color: var(--b400); background: var(--b600); }
+.survey-submit { margin-top: 2rem; background: var(--b500); color: var(--white); border: none; padding: 1rem 3rem; border-radius: 6px; font-family: 'Lato', sans-serif; font-weight: 700; font-size: .9rem; letter-spacing: .5px; cursor: pointer; transition: all .2s; }
+.survey-submit:hover { background: var(--b400); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(33,118,210,.4); }
+
+/* ── SIGNUP ── */
+.signup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.signup-img { width: 100%; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.4); display: block; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.fgroup { margin-bottom: 1.1rem; }
+.fgroup label { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--b300); margin-bottom: .45rem; }
+.fgroup input, .fgroup select { width: 100%; padding: .82rem 1rem; border: 1.5px solid rgba(255,255,255,.12); border-radius: 6px; font-family: 'Lato', sans-serif; font-size: .92rem; color: var(--white); background: var(--b700); transition: border-color .2s, box-shadow .2s; }
+.fgroup input:focus, .fgroup select:focus { outline: none; border-color: var(--b400); box-shadow: 0 0 0 3px rgba(74,159,224,.2); }
+.fgroup select option { background: var(--b800); }
+.form-submit { width: 100%; background: var(--b500); color: var(--white); border: none; padding: 1rem; border-radius: 6px; font-family: 'Lato', sans-serif; font-size: .92rem; font-weight: 700; letter-spacing: .5px; cursor: pointer; transition: all .2s; margin-top: .5rem; }
+.form-submit:hover { background: var(--b400); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(33,118,210,.4); }
+
+/* ── BUDGET ── */
+.budget-wrap { margin-top: 3rem; max-width: 900px; background: var(--b700); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.08); }
+.budget-img { width: 100%; display: block; }
+
+/* ── FOOTER ── */
+footer { background: var(--b950); padding: 2.5rem 7rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; border-top: 1px solid rgba(255,255,255,.06); }
+.footer-brand { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.4rem; letter-spacing: 2px; color: var(--white); }
+.footer-brand span { color: var(--b400); }
+.footer-copy { font-size: .75rem; color: rgba(255,255,255,.3); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  .site-header { padding: 0 1.5rem; }
+  .tab-btn { padding: 0 1rem; font-size: .7rem; }
+  .hero { padding: 4rem 2rem; }
+  .section { padding: 4rem 2rem; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-badge { display: none; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .signup-grid { grid-template-columns: 1fr; }
+  .signup-img { display: none; }
+  .prog-item { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { padding: 2rem; flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a class="site-logo" href="#">Blue<span>Ridge</span> Wellness</a>
+  <span class="header-tag">BlueRidge Precision Works · 2026</span>
+</header>
+
+<!-- TAB BAR -->
+<nav class="tab-bar" id="mainTabBar">
+  <button class="tab-btn active" onclick="showPage('home', this)">🏠 Home</button>
+  <button class="tab-btn" onclick="showPage('about', this)">About</button>
+  <button class="tab-btn" onclick="showPage('calendar', this)">📅 Calendar</button>
+  <button class="tab-btn" onclick="showPage('programs', this)">Programs</button>
+  <button class="tab-btn" onclick="showPage('communications', this)">📣 Communications</button>
+  <button class="tab-btn" onclick="showPage('survey', this)">📋 Survey</button>
+  <button class="tab-btn" onclick="showPage('signup', this)">✍️ Sign Up</button>
+  <button class="tab-btn" onclick="showPage('budget', this)">💰 Budget</button>
+  <button class="tab-btn" onclick="showPage('forms', this)">📋 Forms</button>
+</nav>
+
+<!-- ══════════ HOME ══════════ -->
+<div class="tab-panel active" id="page-home">
+  <div class="hero">
+    <p class="hero-eyebrow">BlueRidge Precision Works &mdash; 2026 Wellness Initiative</p>
+    <h1>Precision Health.<br/><em>Powerful</em><br/>Performance.</h1>
+    <p class="hero-sub">Empowering every employee through proactive health promotion, injury prevention, and whole-person wellness — built for the demands of advanced manufacturing.</p>
+    <div class="hero-btns">
+      <button class="btn btn-solid" onclick="showPage('signup', document.querySelectorAll('.tab-btn')[6])">Sign Up Today</button>
+      <button class="btn btn-outline" onclick="showPage('calendar', document.querySelectorAll('.tab-btn')[2])">2026 Calendar</button>
+      <button class="btn btn-outline" onclick="showPage('survey', document.querySelectorAll('.tab-btn')[5])">Take the Survey</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-n">12</div><div class="stat-l">Annual Programs</div></div>
+    <div class="stat"><div class="stat-n">2026</div><div class="stat-l">Program Year</div></div>
+    <div class="stat"><div class="stat-n">5</div><div class="stat-l">Health Focus Areas</div></div>
+    <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Shift Compatible</div></div>
+  </div>
+  <!-- Quick links -->
+  <div class="section section-dark" style="padding-top:3.5rem;padding-bottom:3.5rem">
+    <p class="eyebrow eyebrow-lt">Quick Navigation</p>
+    <h2 class="section-title section-title-lt" style="max-width:100%;margin-bottom:2rem">Explore the <em>Program</em></h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem">
+      <button onclick="showPage('about', document.querySelectorAll('.tab-btn')[1])" style="background:var(--b700);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:1.5rem;text-align:left;cursor:pointer;transition:background .2s;border-left:4px solid var(--b400)" onmouseover="this.style.background='var(--b600)'" onmouseout="this.style.background='var(--b700)'">
+        <div style="font-size:1.6rem;margin-bottom:.6rem">🎯</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:var(--white)">About</div>
+        <div style="font-size:.8rem;color:rgba(255,255,255,.5);margin-top:.3rem">Mission, vision and wellness pillars</div>
+      </button>
+      <button onclick="showPage('calendar', document.querySelectorAll('.tab-btn')[2])" style="background:var(--b700);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:1.5rem;text-align:left;cursor:pointer;transition:background .2s;border-left:4px solid var(--b400)" onmouseover="this.style.background='var(--b600)'" onmouseout="this.style.background='var(--b700)'">
+        <div style="font-size:1.6rem;margin-bottom:.6rem">📅</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:var(--white)">Calendar</div>
+        <div style="font-size:.8rem;color:rgba(255,255,255,.5);margin-top:.3rem">All 12 monthly programs at a glance</div>
+      </button>
+      <button onclick="showPage('programs', document.querySelectorAll('.tab-btn')[3])" style="background:var(--b700);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:1.5rem;text-align:left;cursor:pointer;transition:background .2s;border-left:4px solid var(--b400)" onmouseover="this.style.background='var(--b600)'" onmouseout="this.style.background='var(--b700)'">
+        <div style="font-size:1.6rem;margin-bottom:.6rem">📋</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:var(--white)">Programs</div>
+        <div style="font-size:.8rem;color:rgba(255,255,255,.5);margin-top:.3rem">Detailed descriptions and schedules</div>
+      </button>
+      <button onclick="showPage('communications', document.querySelectorAll('.tab-btn')[4])" style="background:var(--b700);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:1.5rem;text-align:left;cursor:pointer;transition:background .2s;border-left:4px solid var(--b400)" onmouseover="this.style.background='var(--b600)'" onmouseout="this.style.background='var(--b700)'">
+        <div style="font-size:1.6rem;margin-bottom:.6rem">📣</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:var(--white)">Communications</div>
+        <div style="font-size:.8rem;color:rgba(255,255,255,.5);margin-top:.3rem">Texts, emails and timeline</div>
+      </button>
+      <button onclick="showPage('survey', document.querySelectorAll('.tab-btn')[5])" style="background:var(--b700);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:1.5rem;text-align:left;cursor:pointer;transition:background .2s;border-left:4px solid var(--b400)" onmouseover="this.style.background='var(--b600)'" onmouseout="this.style.background='var(--b700)'">
+        <div style="font-size:1.6rem;margin-bottom:.6rem">📝</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:var(--white)">Evaluation Survey</div>
+        <div style="font-size:.8rem;color:rgba(255,255,255,.5);margin-top:.3rem">Share your feedback on the program</div>
+      </button>
+      <button onclick="showPage('signup', document.querySelectorAll('.tab-btn')[6])" style="background:var(--b600);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:1.5rem;text-align:left;cursor:pointer;transition:background .2s;border-left:4px solid var(--b300)" onmouseover="this.style.background='var(--b500)'" onmouseout="this.style.background='var(--b600)'">
+        <div style="font-size:1.6rem;margin-bottom:.6rem">✍️</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:var(--white)">Sign Up</div>
+        <div style="font-size:.8rem;color:rgba(255,255,255,.6);margin-top:.3rem">Register for 2026 wellness programs</div>
+      </button>
+      <button onclick="showPage('forms', document.querySelectorAll('.tab-btn')[7])" style="background:var(--b700);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:1.5rem;text-align:left;cursor:pointer;transition:background .2s;border-left:4px solid var(--b400)" onmouseover="this.style.background='var(--b600)'" onmouseout="this.style.background='var(--b700)'">
+        <div style="font-size:1.6rem;margin-bottom:.6rem">📋</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:var(--white)">Forms</div>
+        <div style="font-size:.8rem;color:rgba(255,255,255,.5);margin-top:.3rem">Needs assessment & employee surveys</div>
+      </button>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-brand">Blue<span>Ridge</span> Wellness</div>
+    <div class="footer-copy">© 2026 Anabelle Johnson · BlueRidge Precision Works Wellness Program</div>
+  </footer>
+</div>
+
+<!-- ══════════ ABOUT ══════════ -->
+<div class="tab-panel" id="page-about">
+  <div class="section section-dark">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80" alt="Workplace wellness"/>
+        <div class="about-badge"><small>Whole Person</small>Wellness<br/>Initiative</div>
+      </div>
+      <div>
+        <p class="eyebrow eyebrow-lt">Our Mission</p>
+        <h2 class="section-title section-title-lt">Built for the <em>Modern Workforce</em></h2>
+        <p class="section-body section-body-lt">The BlueRidge Precision Works Wellness Program is a comprehensive initiative designed to improve the health, safety, and overall well-being of employees across all departments and shifts. Working in advanced manufacturing requires strength, focus, endurance, and teamwork — this program supports all of it.</p>
+        <div class="pillars">
+          <div class="pillar"><div class="pillar-title">🫀 Cardiometabolic Health</div><div class="pillar-body">Heart health, blood pressure monitoring and nutrition guidance for every shift</div></div>
+          <div class="pillar"><div class="pillar-title">💪 Injury Prevention</div><div class="pillar-body">Ergonomics, pre-shift stretching and musculoskeletal health programs</div></div>
+          <div class="pillar"><div class="pillar-title">🧠 Mental Wellness</div><div class="pillar-body">Stress resilience, EAP access and shift-worker sleep improvement</div></div>
+          <div class="pillar"><div class="pillar-title">💰 Financial Health</div><div class="pillar-body">Budgeting workshops, tax prep and retirement benefit guidance</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-n">12</div><div class="stat-l">Annual Programs</div></div>
+    <div class="stat"><div class="stat-n">2026</div><div class="stat-l">Program Year</div></div>
+    <div class="stat"><div class="stat-n">5</div><div class="stat-l">Health Focus Areas</div></div>
+    <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Shift Compatible</div></div>
+  </div>
+  <footer><div class="footer-brand">Blue<span>Ridge</span> Wellness</div><div class="footer-copy">© 2026 Anabelle Johnson · BlueRidge Precision Works</div></footer>
+</div>
+
+<!-- ══════════ CALENDAR ══════════ -->
+<div class="tab-panel" id="page-calendar">
+  <div class="section section-dark">
+    <p class="eyebrow eyebrow-lt">Annual Schedule</p>
+    <h2 class="section-title section-title-lt">2026 Wellness <em>Calendar</em></h2>
+    <p class="section-body section-body-lt">Programs address the highest-priority health risks identified through needs assessment and biometric data — designed to fit every shift.</p>
+    <div class="cal-grid">
+      <div class="cal-card"><div class="cal-head"><span class="cal-month">January</span><span class="cal-ico">📊</span></div><div class="cal-body"><div class="cal-prog">Know Your Numbers</div><div class="cal-desc">Jan 13–31 · BP, BMI and waist self-check stations with personal health goal setting and raffle entry.</div></div></div>
+      <div class="cal-card"><div class="cal-head"><span class="cal-month">February</span><span class="cal-ico">❤️</span></div><div class="cal-body"><div class="cal-prog">Heart Health Walking Challenge</div><div class="cal-desc">Feb 3–28 · Department step challenge with weekly leaderboards and gift card prizes for top teams.</div></div></div>
+      <div class="cal-card"><div class="cal-head"><span class="cal-month">March</span><span class="cal-ico">🏋️</span></div><div class="cal-body"><div class="cal-prog">Lift Smart: Stretch Program</div><div class="cal-desc">Mar 3–14 · Supervisor-led 7–10 min dynamic warm-ups and hands-on ergonomic training.</div></div></div>
+      <div class="cal-card"><div class="cal-head"><span class="cal-month">April</span><span class="cal-ico">💵</span></div><div class="cal-body"><div class="cal-prog">Financial Wellness Workshop</div><div class="cal-desc">Apr 7–18 · Tax prep, budgeting, debt reduction and retirement sessions. Win a $100 gift card.</div></div></div>
+      <div class="cal-card"><div class="cal-head"><span class="cal-month">May</span><span class="cal-ico">🥗</span></div><div class="cal-body"><div class="cal-prog">Fuel for the Shift</div><div class="cal-desc">May 5–30 · Shift-worker nutrition, meal prep demos, hydration challenge and free giveaways.</div></div></div>
+      <div class="cal-card"><div class="cal-head"><span class="cal-month">June</span><span class="cal-ico">☀️</span></div><div class="cal-body"><div class="cal-prog">Summer Movement Challenge</div><div class="cal-desc">Jun 2–27 · Track weekly activity minutes — all fitness levels welcome, team goals and prizes.</div></div></div>
+      <div class="cal-card"><div class="cal-head"><span class="cal-month">July</span><span class="cal-ico">😴</span></div><div class="cal-body"><div class="cal-prog">Sleep and Recovery Workshop</div><div class="cal-desc">Jul 8–24 · Shift-worker sleep strategies, fatigue management and free sleep kits for all.</div></div></div>
+      <div class="cal-card"><div class="cal-head"><span class="cal-month">August</span><span class="cal-ico">🚭</span></div><div class="cal-body"><div class="cal-prog">Tobacco Cessation Support</div><div class="cal-desc">Aug 4–12 · Confidential group sessions, quit coaching and medical referrals. Incentives for completion.</div></div></div>
+      <div class="cal-card"><div class="cal-head"><span class="cal-month">September</span><span class="cal-ico">🩺</span></div><div class="cal-body"><div class="cal-prog">Preventive Screening and Coaching</div><div class="cal-desc">Sep 15–26 · Follow-up biometrics vs. January baseline, 1-on-1 coaching and wellness rewards.</div></div></div>
+      <div class="cal-card"><div class="cal-head"><span class="cal-month">October</span><span class="cal-ico">🧠</span></div><div class="cal-body"><div class="cal-prog">Mental Health and Stress Resilience</div><div class="cal-desc">Oct 6–24 · Breathing tools, burnout awareness, EAP promotion and supervisor training.</div></div></div>
+      <div class="cal-card"><div class="cal-head"><span class="cal-month">November</span><span class="cal-ico">🍂</span></div><div class="cal-body"><div class="cal-prog">Maintain Don't Gain</div><div class="cal-desc">Nov 3–26 · Weekly weigh-ins, healthy recipes and holiday eating strategies. Win a fitness tracker!</div></div></div>
+      <div class="cal-card"><div class="cal-head"><span class="cal-month">December</span><span class="cal-ico">🏆</span></div><div class="cal-body"><div class="cal-prog">Wellness Celebration and Results Fair</div><div class="cal-desc">Dec 12 · Awards, success stories, health vendor booths and community partners. All shifts welcome.</div></div></div>
+    </div>
+  </div>
+  <footer><div class="footer-brand">Blue<span>Ridge</span> Wellness</div><div class="footer-copy">© 2026 Anabelle Johnson · BlueRidge Precision Works</div></footer>
+</div>
+
+<!-- ══════════ PROGRAMS ══════════ -->
+<div class="tab-panel" id="page-programs">
+  <div class="section section-dark">
+    <p class="eyebrow eyebrow-lt">Program Details</p>
+    <h2 class="section-title section-title-lt">What to <em>Expect</em></h2>
+    <p class="section-body section-body-lt">Every initiative is brief, team-based, incentive-driven, and shift-compatible to maximize participation and long-term sustainability.</p>
+    <div class="prog-list">
+      <div class="prog-item"><div class="prog-date">Jan 13 – 31</div><div><div class="prog-name">Know Your Numbers</div><div class="prog-desc">On-site biometric self-check stations for blood pressure, weight, and waist circumference during lunch periods and front lobby after each shift. Set personal health goals and receive education on cardiometabolic risk factors. All screenings are confidential. All participants earn a raffle entry.</div></div></div>
+      <div class="prog-item"><div class="prog-date">Feb 3 – 28</div><div><div class="prog-name">Heart Health Walking Challenge</div><div class="prog-desc">Department vs. department four-week step challenge. Kick-off table in the front lobby before and after shifts. Weekly progress boards in high-traffic areas. All activity counts — at work or at home. Gift cards for top teams, participation prizes available for all.</div></div></div>
+      <div class="prog-item"><div class="prog-date">Mar 3 – 14</div><div><div class="prog-name">Lift Smart: Injury Prevention and Stretch Program</div><div class="prog-desc">Supervisor-led 7–10 min dynamic warm-up at the start of each shift targeting low back, shoulders, hips, and wrists. Ergonomic lifting demonstrations in the safety training room during lunches and on the production floor after shifts. No registration required.</div></div></div>
+      <div class="prog-item"><div class="prog-date">Apr 7 – 18</div><div><div class="prog-name">Financial Wellness and Tax Preparation</div><div class="prog-desc">Workshops in Conference Room A during lunch sessions. Confidential one-on-one HR appointments by sign-up — available before shift, during lunch, or after shift. Topics: tax preparation, monthly budgeting, debt reduction, emergency savings, and retirement planning. All attendees entered to win a $100 gift card.</div></div></div>
+      <div class="prog-item"><div class="prog-date">May 5 – 30</div><div><div class="prog-name">Fuel for the Shift: Nutrition Program</div><div class="prog-desc">Breakroom nutrition table during lunches and healthy snack demos in the cafeteria after shifts. Quick meal ideas, hydration challenge, and free samples. Employees who complete the hydration challenge receive a wellness giveaway. Eat better. Feel better. Work stronger.</div></div></div>
+      <div class="prog-item"><div class="prog-date">Jun 2 – 27</div><div><div class="prog-name">Summer Movement Challenge</div><div class="prog-desc">Track total weekly minutes of physical activity — walking, cycling, sports, and active hobbies. All fitness levels welcome. Departments work toward a combined activity goal. Extra break time awarded to winning teams.</div></div></div>
+      <div class="prog-item"><div class="prog-date">Jul 8 – 24</div><div><div class="prog-name">Sleep and Recovery Workshop</div><div class="prog-desc">Held in the breakroom after 1st shift and before 2nd shift. Virtual option available for off-shift employees. Topics: sleep environment optimization, caffeine timing, pre-sleep routines, and managing shift fatigue. Free sleep kits (eye masks, earplugs, and educational handouts) for all attendees.</div></div></div>
+      <div class="prog-item"><div class="prog-date">Aug 4 – 12</div><div><div class="prog-name">Tobacco Cessation Support Program</div><div class="prog-desc">100% confidential. Group education sessions, individual quit coaching, and medical provider referrals for pharmacological support. Employees set quit dates, track progress, and receive ongoing encouragement. Incentives provided for enrollment and completion.</div></div></div>
+      <div class="prog-item"><div class="prog-date">Sep 15 – 26</div><div><div class="prog-name">Preventive Screening and Health Coaching</div><div class="prog-desc">Follow-up biometric screenings in the breakroom during lunches and front lobby after shifts. Meet privately with a health coach to compare results to January baseline, identify barriers, and set new goals. Earn additional wellness rewards for participating.</div></div></div>
+      <div class="prog-item"><div class="prog-date">Oct 6 – 24</div><div><div class="prog-name">Mental Health and Stress Resilience Month</div><div class="prog-desc">Conference Room B during lunch sessions. Quiet Room drop-in hours after shifts. All sessions confidential. Breathing techniques, time management, EAP awareness, and reducing stigma. Supervisors receive burnout recognition guidance.</div></div></div>
+      <div class="prog-item"><div class="prog-date">Nov 3 – 26</div><div><div class="prog-name">Maintain Don't Gain Challenge</div><div class="prog-desc">Weekly self-weigh-ins, healthy recipe sharing, and short physical activity challenges. Portion control, smart holiday eating strategies, and staying active during colder months. Win a fitness tracker!</div></div></div>
+      <div class="prog-item"><div class="prog-date">Dec 12 · 3 PM</div><div><div class="prog-name">Wellness Recognition and Results Fair</div><div class="prog-desc">Main lobby — all shifts welcome. Program results revealed, department awards presented, and prize drawings held. Community health resources, vendor booths, and screenings available. Stop by before or after your shift and celebrate a healthier BlueRidge!</div></div></div>
+    </div>
+  </div>
+  <footer><div class="footer-brand">Blue<span>Ridge</span> Wellness</div><div class="footer-copy">© 2026 Anabelle Johnson · BlueRidge Precision Works</div></footer>
+</div>
+
+<!-- ══════════ COMMUNICATIONS ══════════ -->
+<div class="tab-panel" id="page-communications">
+  <div class="section section-dark">
+    <p class="eyebrow eyebrow-lt">Marketing and Communications</p>
+    <h2 class="section-title section-title-lt">Yearly <em>Communication Plan</em></h2>
+    <p class="section-body section-body-lt">A multi-channel strategy ensures consistent program visibility across all shifts — printed flyers, breakroom posters, targeted text messages, and monthly email campaigns.</p>
+
+    <div style="margin-top:3.5rem">
+      <p class="sub-heading">Communication Timeline</p>
+      <p class="sub-body">Five touchpoints ensure every employee hears about each program well in advance.</p>
+      <div class="comm-timeline">
+        <div class="comm-head-row"><div class="comm-head">Timeframe</div><div class="comm-head">Communication Action</div></div>
+        <div class="comm-row"><div class="comm-cell lbl">2 Weeks Before</div><div class="comm-cell">Email announcement sent to all employees</div></div>
+        <div class="comm-row"><div class="comm-cell lbl">1 Week Before</div><div class="comm-cell">Breakroom posters go up in all common areas</div></div>
+        <div class="comm-row"><div class="comm-cell lbl">Launch Day</div><div class="comm-cell">Text message blast sent to all registered employees</div></div>
+        <div class="comm-row"><div class="comm-cell lbl">Weekly During</div><div class="comm-cell">Leaderboard and poster updates posted in the breakroom</div></div>
+        <div class="comm-row"><div class="comm-cell lbl">Final Week</div><div class="comm-cell">Reminder text + email to maximize final-week participation</div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:4rem">
+      <p class="sub-heading">Sample Text Messages</p>
+      <p class="sub-body">Short, punchy launch-day reminders designed to drive immediate engagement across all shifts.</p>
+      <div class="texts-grid">
+        <div class="text-card"><div class="text-card-head">📊 Know Your Numbers — January</div><div class="text-card-body"><strong>POWER YOUR HEALTH IN 5 MINUTES</strong>Jan 13–31 · During your shift · Breakroom screening stations<br/>✔ Blood Pressure &nbsp;✔ Weight &nbsp;✔ Waist<div class="det">Earn wellness points + raffle entry. Your numbers. Your future. Your move.</div></div></div>
+        <div class="text-card"><div class="text-card-head">❤️ Heart Health Challenge — February</div><div class="text-card-body"><strong>STEP UP FOR YOUR HEART</strong>Department vs. Department · Feb 3–28<br/>All activity counts — at work or at home<div class="det">Gift cards for top teams! Sign up with your supervisor today.</div></div></div>
+        <div class="text-card"><div class="text-card-head">🏋️ Lift Smart — March</div><div class="text-card-body"><strong>START YOUR SHIFT STRONG</strong>New daily 7-minute warm-up begins March 3<br/>Less fatigue · Fewer injuries · More energy<div class="det">No sign-up needed. Stretch with your team!</div></div></div>
+        <div class="text-card"><div class="text-card-head">💵 Financial Wellness — April</div><div class="text-card-body"><strong>KEEP MORE OF YOUR PAYCHECK</strong>Tax prep · Budgeting · Retirement planning<br/>April 7–18 · Attend and win prizes<div class="det">Confidential and free for all employees.</div></div></div>
+        <div class="text-card"><div class="text-card-head">🥗 Fuel for the Shift — May</div><div class="text-card-body"><strong>EAT FOR ENERGY — NOT A CRASH</strong>Quick meals · Hydration challenge · Smart snacking<br/>Starts May 5<div class="det">Free giveaways all month!</div></div></div>
+        <div class="text-card"><div class="text-card-head">☀️ Summer Movement — June</div><div class="text-card-body"><strong>MOVE MORE. WIN MORE.</strong>Track your activity minutes · Jun 2–27<br/>Help your team take the lead<div class="det">Extra break time for winners!</div></div></div>
+        <div class="text-card"><div class="text-card-head">😴 Sleep and Recovery — July</div><div class="text-card-body"><strong>BETTER SLEEP = BETTER ENERGY</strong>Fall asleep faster · Wake up ready · Jul 8–24<div class="det">Free sleep kits for all attendees. Better sleep. Better performance. Better life.</div></div></div>
+        <div class="text-card"><div class="text-card-head">🚭 Tobacco Cessation — August</div><div class="text-card-body"><strong>READY TO QUIT? WE CAN HELP.</strong>Coaching · Resources · Incentives · Starts Aug 4<div class="det">100% confidential.</div></div></div>
+        <div class="text-card"><div class="text-card-head">🩺 Preventive Screenings — September</div><div class="text-card-body"><strong>CHECK YOUR PROGRESS</strong>See how far you've come · Reset your goals<br/>Sept 15–26<div class="det">Earn wellness rewards!</div></div></div>
+        <div class="text-card"><div class="text-card-head">🧠 Stress Resilience — October</div><div class="text-card-body"><strong>RESET YOUR MIND IN MINUTES</strong>Stress tools for the workday · Oct 6–24<div class="det">Confidential support. Because mental health matters.</div></div></div>
+        <div class="text-card"><div class="text-card-head">🍂 Maintain Don't Gain — November</div><div class="text-card-body"><strong>ENJOY THE HOLIDAYS — STAY ON TRACK</strong>Weekly challenges · Healthy recipes · Nov 3–26<div class="det">Win a fitness tracker!</div></div></div>
+        <div class="text-card"><div class="text-card-head">🏆 Wellness Celebration — December</div><div class="text-card-body"><strong>YOU BUILT A HEALTHIER BLUERIDGE</strong>Awards · Prizes · Health Resources · Dec 12<div class="det">All shifts welcome. Join the celebration!</div></div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:4rem">
+      <p class="sub-heading">Sample Email Campaigns</p>
+      <p class="sub-body">Sent two weeks before each program to give employees time to prepare and register.</p>
+      <div class="emails-list">
+        <div class="email-card"><div class="email-subject">Email Subject</div><div class="email-title">Know Your Numbers – On-Site Screenings Start Next Week</div><div class="email-preview">Take the first step toward a healthier year. Jan 13–31 in the breakroom during all lunch periods and front lobby after each shift. In just a few minutes you'll receive your blood pressure, weight, waist measurement, and personalized health goal card. All screenings are confidential. Participants earn wellness points and a raffle entry. Sign up with your supervisor or stop by during your scheduled time.</div></div>
+        <div class="email-card"><div class="email-subject">Email Subject</div><div class="email-title">Step Challenge Begins Monday – Join Your Department Team!</div><div class="email-preview">Our Heart Health Walking Challenge starts February 3! Open to all employees and all activity levels. Kick-off table in the front lobby before and after shifts. Track steps at work or at home. Weekly leaderboard updates posted in the main breakroom. Gift cards for the top teams. Stop by the lobby to register and pick up your tracking sheet. Let's get moving, BlueRidge!</div></div>
+        <div class="email-card"><div class="email-subject">Email Subject</div><div class="email-title">New 7-Minute Pre-Shift Stretch Starts March 3</div><div class="email-preview">Beginning March 3, all departments will take part in a quick pre-shift stretch and mobility routine at your department work area. Ergonomic lifting demonstrations also available March 3–14 in the safety training room during lunches and on the production floor after shifts. Designed to reduce fatigue, prevent injuries, and improve daily energy. No registration required.</div></div>
+        <div class="email-card"><div class="email-subject">Email Subject</div><div class="email-title">Free Tax Prep and Financial Coaching – Limited Appointments Available</div><div class="email-preview">April 7–18. Workshops in Conference Room A during lunch. Confidential one-on-one appointments in the HR Office by sign-up only — available before shift, during lunch, or after shift. Topics: tax return preparation, monthly budgeting, retirement planning. All attendees entered to win a $100 gift card. Schedule your session through HR today.</div></div>
+        <div class="email-card"><div class="email-subject">Email Subject</div><div class="email-title">Boost Your Energy at Work – Nutrition Program Starts May 5</div><div class="email-preview">Join Fuel for the Shift. Breakroom nutrition table during lunches, healthy snack demos in the cafeteria after shifts. Quick meal ideas, hydration challenge, and free samples. Employees who complete the hydration challenge receive a wellness giveaway. Eat better. Feel better. Work stronger.</div></div>
+        <div class="email-card"><div class="email-subject">Email Subject</div><div class="email-title">Tired All the Time? This Program Is for You.</div><div class="email-preview">Sleep and Recovery for Shift Workers — July 8–24. Held after 1st shift and before 2nd shift. Virtual option available for off-shift employees. Practical strategies to improve sleep duration and quality. Free sleep kits for all attendees. Sign up through the wellness board in the breakroom.</div></div>
+        <div class="email-card"><div class="email-subject">Email Subject</div><div class="email-title">Time to Check Your Progress – Follow-Up Screenings Are Here</div><div class="email-preview">September 15–26. Breakroom during lunches and front lobby after shifts. Meet privately with a health coach to review your progress vs. January baseline and set new goals. Earn additional wellness rewards for participating. Appointments open this week.</div></div>
+        <div class="email-card"><div class="email-subject">Email Subject</div><div class="email-title">New Stress Management Workshops – Quick and Practical Tools</div><div class="email-preview">October 6–24. Take 30 minutes to learn tools you can use immediately on the job to reduce stress and improve focus. Conference Room B during lunch sessions. Quiet Room drop-in hours after shifts. All sessions are confidential.</div></div>
+        <div class="email-card"><div class="email-subject">Email Subject</div><div class="email-title">Join Us for the BlueRidge Wellness Celebration – Dec 12</div><div class="email-preview">December 12 at 3 PM, Main Lobby — all shifts welcome. Program results, department awards, prize drawings, and community health resources. Stop by before or after your shift. Thank you for helping build a healthier BlueRidge Precision Works.</div></div>
+      </div>
+    </div>
+  </div>
+  <footer><div class="footer-brand">Blue<span>Ridge</span> Wellness</div><div class="footer-copy">© 2026 Anabelle Johnson · BlueRidge Precision Works</div></footer>
+</div>
+
+<!-- ══════════ SURVEY ══════════ -->
+<div class="tab-panel" id="page-survey">
+  <div class="section section-dark">
+    <p class="eyebrow eyebrow-lt">Employee Feedback</p>
+    <h2 class="section-title section-title-lt">Program <em>Evaluation Survey</em></h2>
+    <p class="section-body section-body-lt">Your feedback shapes next year's programs. Please rate your experience with the 2026 BlueRidge Precision Works Wellness Program.</p>
+
+    <div class="survey-tabs-inner">
+      <button class="inner-tab active" onclick="showSurvey('sv1', this)">1 · Satisfaction</button>
+      <button class="inner-tab" onclick="showSurvey('sv2', this)">2 · Participation</button>
+      <button class="inner-tab" onclick="showSurvey('sv3', this)">3 · Impact</button>
+      <button class="inner-tab" onclick="showSurvey('sv4', this)">4 · Stress Mgmt</button>
+      <button class="inner-tab" onclick="showSurvey('sv5', this)">5 · Financial</button>
+      <button class="inner-tab" onclick="showSurvey('sv6', this)">6 · Improvement</button>
+      <button class="inner-tab" onclick="showSurvey('sv7', this)">7 · Future Plans</button>
+    </div>
+
+    <div class="survey-panel active" id="sv1">
+      <p style="color:rgba(255,255,255,.5);font-size:.82rem;margin-bottom:.5rem">Rate each statement: 1 = Strongly Disagree · 5 = Strongly Agree</p>
+      <table class="rating-table"><thead><tr><th>Statement</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody id="sat-tbody"></tbody></table>
+    </div>
+    <div class="survey-panel" id="sv2">
+      <div class="check-q"><label>1. How many wellness programs did you attend this year?</label><div class="check-opts"><span class="check-opt" onclick="toggleSel(this)">1–2</span><span class="check-opt" onclick="toggleSel(this)">3–5</span><span class="check-opt" onclick="toggleSel(this)">6–8</span><span class="check-opt" onclick="toggleSel(this)">More than 8</span></div></div>
+      <div class="check-q"><label>2. What motivated you to participate? (select all that apply)</label><div class="check-opts"><span class="check-opt" onclick="toggleSel(this)">Improve health</span><span class="check-opt" onclick="toggleSel(this)">Incentives / rewards</span><span class="check-opt" onclick="toggleSel(this)">Supervisor encouragement</span><span class="check-opt" onclick="toggleSel(this)">Interest in wellness education</span><span class="check-opt" onclick="toggleSel(this)">Workplace culture</span><span class="check-opt" onclick="toggleSel(this)">Other</span></div></div>
+    </div>
+    <div class="survey-panel" id="sv3">
+      <p style="color:rgba(255,255,255,.5);font-size:.82rem;margin-bottom:.5rem">Rate each statement: 1 = Strongly Disagree · 5 = Strongly Agree</p>
+      <table class="rating-table"><thead><tr><th>Statement</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody id="impact-tbody"></tbody></table>
+    </div>
+    <div class="survey-panel" id="sv4">
+      <div class="check-q"><label>1. Did you participate in every weekly event?</label><div class="check-opts"><span class="check-opt" onclick="toggleSel(this)">Yes</span><span class="check-opt" onclick="toggleSel(this)">No</span></div></div>
+      <div class="open-q"><label>2. If not, which sessions did you attend?</label><input type="text" placeholder="List the sessions you attended..."/></div>
+      <div class="check-q"><label>3. Were the stress management techniques helpful?</label><div class="check-opts"><span class="check-opt" onclick="toggleSel(this)">Very helpful</span><span class="check-opt" onclick="toggleSel(this)">Somewhat helpful</span><span class="check-opt" onclick="toggleSel(this)">Neutral</span><span class="check-opt" onclick="toggleSel(this)">Not helpful</span></div></div>
+      <div class="check-q"><label>4. Have you noticed an improvement in your stress levels?</label><div class="check-opts"><span class="check-opt" onclick="toggleSel(this)">Yes</span><span class="check-opt" onclick="toggleSel(this)">Somewhat</span><span class="check-opt" onclick="toggleSel(this)">No</span></div></div>
+      <div class="open-q"><label>5. Additional stress management techniques you recommend:</label><textarea rows="3" placeholder="Share your suggestions..."></textarea></div>
+      <div class="open-q"><label>6. Were there any events that did not interest you? Why?</label><textarea rows="3" placeholder="Please describe..."></textarea></div>
+      <div class="check-q"><label>7. Preferred time for wellness sessions:</label><div class="check-opts"><span class="check-opt" onclick="toggleSel(this)">Before shifts</span><span class="check-opt" onclick="toggleSel(this)">During shifts</span><span class="check-opt" onclick="toggleSel(this)">After shifts</span></div></div>
+      <div class="check-q"><label>8. Would you recommend this program to coworkers?</label><div class="check-opts"><span class="check-opt" onclick="toggleSel(this)">Yes</span><span class="check-opt" onclick="toggleSel(this)">No</span></div></div>
+    </div>
+    <div class="survey-panel" id="sv5">
+      <div class="check-q"><label>1. Was the information provided helpful and useful?</label><div class="check-opts"><span class="check-opt" onclick="toggleSel(this)">Yes</span><span class="check-opt" onclick="toggleSel(this)">Somewhat</span><span class="check-opt" onclick="toggleSel(this)">No</span></div></div>
+      <div class="check-q"><label>2. Did you learn any new financial strategies?</label><div class="check-opts"><span class="check-opt" onclick="toggleSel(this)">Yes</span><span class="check-opt" onclick="toggleSel(this)">No</span></div></div>
+      <div class="check-q"><label>3. Was the speaker engaging and easy to understand?</label><div class="check-opts"><span class="check-opt" onclick="toggleSel(this)">Yes</span><span class="check-opt" onclick="toggleSel(this)">Somewhat</span><span class="check-opt" onclick="toggleSel(this)">No</span></div></div>
+      <div class="check-q"><label>4. Were materials provided for future reference?</label><div class="check-opts"><span class="check-opt" onclick="toggleSel(this)">Yes</span><span class="check-opt" onclick="toggleSel(this)">No</span></div></div>
+      <div class="check-q"><label>5. Were questions answered clearly?</label><div class="check-opts"><span class="check-opt" onclick="toggleSel(this)">Yes</span><span class="check-opt" onclick="toggleSel(this)">No</span></div></div>
+      <div class="check-q"><label>6. Would you recommend this program to a coworker or friend?</label><div class="check-opts"><span class="check-opt" onclick="toggleSel(this)">Yes</span><span class="check-opt" onclick="toggleSel(this)">No</span></div></div>
+    </div>
+    <div class="survey-panel" id="sv6">
+      <div class="open-q"><label>1. Do you feel the wellness programs matched your needs based on the employee needs assessment?</label><textarea rows="3" placeholder="Your response..."></textarea></div>
+      <div class="open-q"><label>2. What did you like most about the BlueRidge Precision Works Wellness Program?</label><textarea rows="3" placeholder="Your response..."></textarea></div>
+      <div class="open-q"><label>3. What did you dislike about the program?</label><textarea rows="3" placeholder="Your response..."></textarea></div>
+      <div class="open-q"><label>4. What wellness topics or programs would you like to see next year?</label><textarea rows="3" placeholder="Your response..."></textarea></div>
+    </div>
+    <div class="survey-panel" id="sv7">
+      <div class="check-q"><label>1. Would you participate in the wellness program next year?</label><div class="check-opts"><span class="check-opt" onclick="toggleSel(this)">Yes</span><span class="check-opt" onclick="toggleSel(this)">Maybe</span><span class="check-opt" onclick="toggleSel(this)">No</span></div></div>
+      <div class="check-q"><label>2. What would increase your participation? (select all that apply)</label><div class="check-opts"><span class="check-opt" onclick="toggleSel(this)">More incentives</span><span class="check-opt" onclick="toggleSel(this)">Better scheduling</span><span class="check-opt" onclick="toggleSel(this)">More relevant topics</span><span class="check-opt" onclick="toggleSel(this)">Flexible participation options</span><span class="check-opt" onclick="toggleSel(this)">Improved communication</span></div></div>
+    </div>
+
+    <button class="survey-submit" onclick="alert('Thank you! Your survey has been submitted. We appreciate your feedback in making the BlueRidge Wellness Program even better.')">Submit Survey</button>
+  </div>
+  <footer><div class="footer-brand">Blue<span>Ridge</span> Wellness</div><div class="footer-copy">© 2026 Anabelle Johnson · BlueRidge Precision Works</div></footer>
+</div>
+
+<!-- ══════════ SIGN UP ══════════ -->
+<div class="tab-panel" id="page-signup">
+  <div class="section section-dark">
+    <div class="signup-grid">
+      <div>
+        <p class="eyebrow eyebrow-lt">Get Involved</p>
+        <h2 class="section-title section-title-lt">Sign Up <em>Today</em></h2>
+        <p class="section-body section-body-lt">Register for any of our 2026 wellness programs. We will reach out with details as each program approaches.</p>
+        <div style="margin-top:2.5rem">
+          <div class="form-row">
+            <div class="fgroup"><label>First Name</label><input type="text" placeholder="Jane"/></div>
+            <div class="fgroup"><label>Last Name</label><input type="text" placeholder="Smith"/></div>
+          </div>
+          <div class="fgroup"><label>Email Address</label><input type="email" placeholder="jane@blueridge.com"/></div>
+          <div class="fgroup"><label>Phone Number</label><input type="tel" placeholder="(304) 555-0100"/></div>
+          <div class="fgroup"><label>Programs You Wish to Participate In</label>
+            <select>
+              <option value="">Select a program...</option>
+              <option>January – Know Your Numbers</option>
+              <option>February – Heart Health Walking Challenge</option>
+              <option>March – Lift Smart Stretch Program</option>
+              <option>April – Financial Wellness Workshop</option>
+              <option>May – Fuel for the Shift</option>
+              <option>June – Summer Movement Challenge</option>
+              <option>July – Sleep and Recovery Workshop</option>
+              <option>August – Tobacco Cessation Support</option>
+              <option>September – Preventive Screening and Coaching</option>
+              <option>October – Mental Health and Stress Resilience</option>
+              <option>November – Maintain Don't Gain</option>
+              <option>December – Wellness Recognition Fair</option>
+              <option>All Programs – Sign me up for everything!</option>
+            </select>
+          </div>
+          <button class="form-submit">Submit Registration</button>
+        </div>
+      </div>
+      <img class="signup-img" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700&q=80" alt="Workplace health"/>
+    </div>
+  </div>
+  <footer><div class="footer-brand">Blue<span>Ridge</span> Wellness</div><div class="footer-copy">© 2026 Anabelle Johnson · BlueRidge Precision Works</div></footer>
+</div>
+
+<!-- ══════════ BUDGET ══════════ -->
+<div class="tab-panel" id="page-budget">
+  <div class="section section-dark">
+    <p class="eyebrow eyebrow-lt">Program Resources</p>
+    <h2 class="section-title section-title-lt">Annual <em>Budget Overview</em></h2>
+    <p class="section-body section-body-lt">Funding is allocated strategically across all twelve initiatives to maximize employee reach and long-term health outcomes.</p>
+    <div class="budget-wrap">
+      <img class="budget-img" src="https://static.wixstatic.com/media/bc1aae_505af4765f5b45ed9671c80616fcfb88~mv2.png" alt="Annual Wellness Budget"/>
+    </div>
+  </div>
+  <footer><div class="footer-brand">Blue<span>Ridge</span> Wellness</div><div class="footer-copy">© 2026 Anabelle Johnson · BlueRidge Precision Works</div></footer>
+</div>
+
+<!-- ══════════ FORMS ══════════ -->
+<div class="tab-panel" id="page-forms">
+  <div class="section section-dark">
+    <p class="eyebrow eyebrow-lt">Employee Forms</p>
+    <h2 class="section-title section-title-lt">Program <em>Forms & Surveys</em></h2>
+    <p class="section-body section-body-lt">Complete any of the forms below. Your responses help us tailor the wellness program to meet employee needs and measure our impact.</p>
+
+    <!-- Form selector tabs -->
+    <div class="survey-tabs-inner" style="margin-top:2.5rem">
+      <button class="inner-tab active" onclick="showForm('form-needs',this)">📋 Needs Assessment</button>
+      <button class="inner-tab" onclick="showForm('form-wellness',this)">💚 Wellness Assessment</button>
+      <button class="inner-tab" onclick="showForm('form-employee',this)">👥 Employee Survey</button>
+    </div>
+
+    <!-- Needs Assessment -->
+    <div id="form-needs" class="form-iframe-panel active" style="margin-top:2rem">
+      <div style="background:var(--b700);border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden">
+        <div style="background:var(--b600);padding:1rem 1.5rem;display:flex;align-items:center;gap:.75rem">
+          <span style="font-size:1.2rem">📋</span>
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:var(--white);letter-spacing:.5px">Employee Needs Assessment</div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.55);margin-top:.15rem">Help us understand your wellness priorities for 2026</div>
+          </div>
+        </div>
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScQzkysYtkXNS72DVZuG3_mFp-yT3mTNXEoIGIon6XKE-cgnA/viewform?embedded=true"
+          width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0"
+          style="display:block;background:white">Loading…</iframe>
+      </div>
+    </div>
+
+    <!-- Wellness Assessment -->
+    <div id="form-wellness" class="form-iframe-panel" style="margin-top:2rem;display:none">
+      <div style="background:var(--b700);border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden">
+        <div style="background:var(--b600);padding:1rem 1.5rem;display:flex;align-items:center;gap:.75rem">
+          <span style="font-size:1.2rem">💚</span>
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:var(--white);letter-spacing:.5px">Wellness Assessment</div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.55);margin-top:.15rem">Share your current wellness goals and interests</div>
+          </div>
+        </div>
+        <iframe src="https://docs.google.com/forms/d/1DQe-I-LI0gxjSImfaVnZkjI7Lck-9lykTQsS-ttSP6U/viewform?embedded=true"
+          width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0"
+          style="display:block;background:white">Loading…</iframe>
+      </div>
+    </div>
+
+    <!-- Employee Survey -->
+    <div id="form-employee" class="form-iframe-panel" style="margin-top:2rem;display:none">
+      <div style="background:var(--b700);border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden">
+        <div style="background:var(--b600);padding:1rem 1.5rem;display:flex;align-items:center;gap:.75rem">
+          <span style="font-size:1.2rem">👥</span>
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:var(--white);letter-spacing:.5px">Employee Survey</div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.55);margin-top:.15rem">Your feedback helps us improve the program for everyone</div>
+          </div>
+        </div>
+        <iframe src="https://docs.google.com/forms/d/1iob9P3GZmrbEIm-wn5v4o6Lcufx3savuJKsRvV3T21U/viewform?embedded=true"
+          width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0"
+          style="display:block;background:white">Loading…</iframe>
+      </div>
+    </div>
+
+  </div>
+  <footer><div class="footer-brand">Blue<span>Ridge</span> Wellness</div><div class="footer-copy">© 2026 Anabelle Johnson · BlueRidge Precision Works</div></footer>
+</div>
+
+<script>
+// ── Main tab switching ──
+function showPage(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Survey inner tabs ──
+function showSurvey(id, btn) {
+  document.querySelectorAll('.survey-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.inner-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── Build rating tables ──
+const satQ = [
+  "The mission and vision of the wellness program clearly supported the program goals.",
+  "The wellness website or information portal was easy to navigate.",
+  "Program marketing and communications were well organized.",
+  "The wellness initiatives were creative and informative.",
+  "The program provided useful information for both work and everyday life.",
+  "I clearly understand my biometric screening results and how to improve them.",
+  "The wellness programs were relevant to employee health needs.",
+  "The scheduling of wellness programs made it easy to participate.",
+  "The wellness initiatives increased my awareness of healthy lifestyle behaviors.",
+  "Overall, I am satisfied with the BlueRidge Precision Works Wellness Program."
+];
+const impactQ = [
+  "The program improved my knowledge of healthy lifestyle habits.",
+  "The program helped reduce my stress levels.",
+  "The program encouraged me to become more physically active.",
+  "The program helped me make healthier nutrition choices.",
+  "The program increased my awareness of preventive health screenings."
+];
+
+function buildTable(tbodyId, questions) {
+  const tb = document.getElementById(tbodyId);
+  questions.forEach((q, i) => {
+    const g = tbodyId + 'r' + i;
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + q + '</td>' +
+      [1,2,3,4,5].map(n =>
+        '<td><span class="radio-circle" data-g="' + g + '" onclick="pickR(this)"></span></td>'
+      ).join('');
+    tb.appendChild(tr);
+  });
+}
+buildTable('sat-tbody', satQ);
+buildTable('impact-tbody', impactQ);
+
+function pickR(el) {
+  const g = el.dataset.g;
+  document.querySelectorAll('[data-g="' + g + '"]').forEach(c => {
+    c.style.background = '';
+    c.style.borderColor = 'rgba(255,255,255,.25)';
+  });
+  el.style.background = 'var(--b400)';
+  el.style.borderColor = 'var(--b300)';
+}
+
+function toggleSel(el) { el.classList.toggle('sel'); }
+
+// ── Form inner tabs ──
+function showForm(id, btn) {
+  document.querySelectorAll('.form-iframe-panel').forEach(p => { p.style.display = 'none'; });
+  document.querySelectorAll('#page-forms .inner-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).style.display = 'block';
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
